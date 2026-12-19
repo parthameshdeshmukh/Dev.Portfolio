@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg: #0b0b0c;
+  --bg-elev: #121214;
+  --bg-card: #151518;
+  --bg-glass: rgba(11, 11, 12, 0.88);
+  --ink: #f2efe9;
+  --ink-dim: #a5a096;
+  --ink-faint: #6f6b64;
+  --line: rgba(242, 239, 233, 0.11);
+  --line-strong: rgba(242, 239, 233, 0.24);
+  --accent: #ff4d29;
+  --accent-soft: rgba(255, 77, 41, 0.14);
+  --accent-ink: #0b0b0c;
+  --grid-line: rgba(242, 239, 233, 0.04);
+}
+
+[data-theme="light"] {
+  --bg: #f4f1ea;
+  --bg-elev: #ebe6dc;
+  --bg-card: #fdfbf7;
+  --bg-glass: rgba(244, 241, 234, 0.9);
+  --ink: #121210;
+  --ink-dim: #54514b;
+  --ink-faint: #848078;
+  --line: rgba(18, 18, 16, 0.12);
+  --line-strong: rgba(18, 18, 16, 0.28);
+  --accent: #d93818;
+  --accent-soft: rgba(217, 56, 24, 0.1);
+  --accent-ink: #fdfbf7;
+  --grid-line: rgba(18, 18, 16, 0.05);
+}
+
+/* Secret Easter Egg: Track / Redline Mode (type "redline") */
+[data-track="true"] {
+  --accent: #ff2a00;
+  --accent-soft: rgba(255, 42, 0, 0.2);
+}
+
+[data-track="true"][data-theme="dark"] {
+  --bg: #080707;
+  --bg-card: #120f0e;
+  --grid-line: rgba(255, 42, 0, 0.075);
+}
+
+@keyframes rev-pulse {
+  0%, 100% {
+    transform: rotate(-38deg);
+  }
+  50% {
+    transform: rotate(38deg);
+  }
+}
+
+.needle-sweep {
+  transform-box: view-box;
+  transform-origin: 12px 15px;
+  animation: rev-pulse 2.4s ease-in-out infinite;
+}
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Zero-cost static architectural backdrop (replaces laggy SVG turbulence & rAF canvas) */
+.ambient-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(65% 45% at 75% 18%, var(--accent-soft), transparent 70%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 88px 88px, 88px 88px;
+}
+
+/* Custom hairline scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-tech {
+  font-family: var(--font-mono);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* GPU-composited marquee */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle blueprint grid for the interactive lab stage */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Hairline precision corner ticks (pure border hover, zero layout shift) */
+.tick-frame {
+  position: relative;
+}
+.tick-frame::before,
+.tick-frame::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  opacity: 0.7;
+  transition: opacity 0.25s ease;
+}
+.tick-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid var(--accent);
+  border-left: 1.5px solid var(--accent);
+}
+.tick-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid var(--accent);
+  border-right: 1.5px solid var(--accent);
+}
+.tick-frame:hover::before,
+.tick-frame:hover::after {
+  opacity: 1;
+}
+
+/* Custom range slider for the Live Lab */
+input[type="range"].lab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: var(--line-strong);
+  border-radius: 999px;
+  outline: none;
+}
+input[type="range"].lab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--accent);
+  cursor: pointer;
+}

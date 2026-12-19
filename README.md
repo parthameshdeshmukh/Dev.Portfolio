@@ -1,42 +1,33 @@
-# Dev.Portfolio
+# Prathamesh Deshmukh — Creative Portfolio v2.0
 
-Welcome to my personal portfolio website! This project showcases my skills, projects, and professional journey as a Frontend Developer. It features a modern, responsive design with neon and glassmorphism aesthetics.
+A redesigned, editorial-meets-industrial-precision portfolio built with **React 19, TypeScript, Vite, Tailwind CSS v4, Framer Motion, and Lenis**.
 
-## 🚀 Features
+## Highlights
 
-- **Responsive Design**: Fully responsive layout that works on all devices.
-- **Modern UI**: Stylish glassmorphism and neon effects using Tailwind CSS.
-- **Interactive Elements**: Smooth scrolling, hover effects, and animations.
-- **Sections**:
-  - **Home**: Hero section with a dynamic introduction.
-  - **About**: Professional background and stats.
-  - **Skills**: Showcase of technical expertise.
-  - **Projects**: Gallery of featured work.
-  - **TorqueTalk**: A dedicated section for automotive passion.
-  - **Contact**: Functional contact form.
+- **Night Telemetry / Studio Print Theme Switch**: Toggle seamlessly between deep matte obsidian (`#0B0B0C`) and warm editorial paper (`#F4F1EA`) with Signal Vermilion (`#FF4D29`) accents.
+- **Interactive Telemetry Wave Field**: Lightweight 60fps HTML5 Canvas backdrop that subtly reacts to cursor movement.
+- **Selected Works Showcase + Case Study Drawer**: Asymmetric bento gallery & index table views showcasing real GitHub projects and live hosted sites (**FiiO JD1**, **CSS Learning Playground**, **Srikem Laboratories**, **Discover Japan**, **1Shift Down**, **CodeMaster**, **DS-Learn**, **H2edge AgriTech**, and **Aetheris 3D**).
+- **Live CSS & Motion Lab**: Interactive layout sandbox (Bento, Grid, Flex, Column) with real-time gap, border radius, and spring stiffness controls + copyable CSS.
+- **Integrated TorqueTalk Journal**: Full editorial reading experience with category filtering and slide-over reader drawer preserving all automotive engineering essays.
+- **`⌘K` Command Palette & Custom Magnetic Cursor**: Quick keyboard navigation across sections, projects, essays, theme toggle, resume download, and email copy.
+- **Working Contact Form**: Integrated with Web3Forms.
 
-## 🛠️ Technologies Used
+## Development
 
-- **HTML5**
-- **CSS3**
-- **JavaScript**
-- **Tailwind CSS**
+```bash
+npm install
+npm run dev
+```
 
-## 📂 Setup & Usage
+## Production Build
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/parthameshdeshmukh/Dev.Portfolio.git
-   ```
-2. Navigate to the project directory:
-   ```bash
-   cd Dev.Portfolio
-   ```
-3. Open `index.html` in your preferred web browser to view the site.
+```bash
+npm run build
+npm run preview
+```
 
-## 👤 Author
+## Author
 
-**Prathamesh Deshmukh**
+**Prathamesh Bhaskar Deshmukh** — Mumbai, India
 - [GitHub](https://github.com/parthameshdeshmukh)
 - [LinkedIn](https://www.linkedin.com/in/prathamesh-deshmukh-297a81259/)
-
