@@ -10,7 +10,7 @@ interface ProjectsSectionProps {
 const FILTERS: { id: 'all' | ProjectCategory; label: string }[] = [
   { id: 'all', label: 'All (6)' },
   { id: 'live', label: 'Live Sites (4)' },
-  { id: 'fullstack', label: 'Full-Stack (2)' },
+  { id: 'fullstack', label: 'Full-Stack & Web3 (2)' },
 ];
 
 export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
